@@ -46,6 +46,7 @@
     ["--agent", "Helper"],
     ["--good", "Good"],
     ["--danger", "Danger"],
+    ["--accent", "Accent"],
     ["--focus", "Focus"],
   ];
 </script>

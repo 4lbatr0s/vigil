@@ -113,7 +113,7 @@
         <span class="sep" class:push={item.group === "App"} aria-hidden="true"></span>
       {/if}
       <a class="rail-link" class:active={item.match(page.url.pathname)} href={item.href === "/agents" && $pendingCount > 0 ? "/approvals" : item.href} aria-label={item.label} aria-current={item.match(page.url.pathname) ? "page" : undefined}>
-        <Icon size={18} strokeWidth={1.5} />
+        <Icon size={16} strokeWidth={1.5} />
         <span class="text">{item.label}</span>
         {#if item.href === "/agents" && $pendingCount > 0}
           <span class="count" role="img" aria-label={`${$pendingCount} waiting`}><Badge tone="agent">{$pendingCount}</Badge></span>
@@ -128,7 +128,7 @@
   <div class="column">
     <header class="strip">
       <span class="nav-toggle">
-        <IconButton label="Open menu" aria-expanded={navOpen} onclick={() => (navOpen = !navOpen)}><Menu size={18} strokeWidth={1.5} /></IconButton>
+        <IconButton label="Open menu" aria-expanded={navOpen} onclick={() => (navOpen = !navOpen)}><Menu size={16} strokeWidth={1.5} /></IconButton>
       </span>
       <span class="brand">Vigil</span>
       <button type="button" class="search" onclick={() => (paletteOpen = true)} aria-label="Search notes and run commands">
@@ -136,7 +136,7 @@
         <span class="placeholder">Search or run a command</span>
         <span class="keys"><Kbd keys={isMac ? "⌘K" : "Ctrl K"} /></span>
       </button>
-      <IconButton label="Keyboard shortcuts" shortcut="?" onclick={() => (helpOpen = true)}><Keyboard size={18} strokeWidth={1.5} /></IconButton>
+      <IconButton label="Keyboard shortcuts" shortcut="?" onclick={() => (helpOpen = true)}><Keyboard size={16} strokeWidth={1.5} /></IconButton>
     </header>
     {#if showBanner}<Banner />{/if}
     <div class="content">
@@ -184,16 +184,16 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--s-1);
-    padding: var(--s-3) var(--s-2);
+    gap: 0;
+    padding: var(--s-2);
     background: var(--paper-sunk);
+    border-right: 1px solid var(--line-soft);
   }
 
   .mark {
     display: none;
-    padding: var(--s-2) var(--s-3) var(--s-4);
-    font: var(--weight-strong) var(--type-heading-size) / var(--type-heading-lh) var(--font-prose);
-    letter-spacing: var(--type-title-tracking);
+    padding: var(--s-1) var(--s-2) var(--s-3);
+    font: var(--weight-strong) var(--type-ui-size) / var(--type-ui-lh) var(--font-ui);
   }
 
   .rail-link {
@@ -201,8 +201,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--s-3);
-    height: var(--control-h);
+    gap: var(--s-2);
+    height: var(--nav-row-h);
     padding: 0 var(--s-2);
     border-radius: var(--r-control);
     color: var(--text-2);
@@ -253,12 +253,14 @@
     display: flex;
     align-items: center;
     gap: var(--s-3);
+    min-height: var(--s-12);
     padding: var(--s-2) var(--s-6);
+    border-bottom: 1px solid var(--line-soft);
   }
 
   .brand {
     display: none;
-    font: var(--weight-strong) var(--type-heading-size) / var(--type-heading-lh) var(--font-prose);
+    font: var(--weight-strong) var(--type-ui-size) / var(--type-ui-lh) var(--font-ui);
   }
 
   .nav-toggle {
@@ -269,13 +271,14 @@
     display: flex;
     align-items: center;
     gap: var(--s-2);
-    width: min(360px, 100%);
+    width: min(320px, 100%);
     min-width: 0;
     height: var(--control-h);
     margin-left: auto;
     padding: 0 var(--s-3);
     border-radius: var(--r-control);
     background: var(--fill-hover);
+    box-shadow: inset 0 0 0 1px var(--line);
     color: var(--text-3);
     font: var(--weight-regular) var(--type-ui-size) / var(--type-ui-lh) var(--font-ui);
     text-align: left;
@@ -317,7 +320,6 @@
     }
     .rail-link {
       justify-content: flex-start;
-      padding: 0 var(--s-3);
     }
     .text {
       display: inline;
@@ -355,7 +357,6 @@
     }
     .rail-link {
       justify-content: flex-start;
-      padding: 0 var(--s-3);
     }
     .text {
       display: inline;

@@ -1,65 +1,75 @@
-/* Vigil design tokens, v3 "Quiet paper" (ADR-0029) with the warm paper palette and serif prose of ADR-0035.
+/* Vigil design tokens, Linear-style (ADR-0037), on the role names of design system v3 (ADR-0029).
    The only place raw color, size, radius, shadow and duration values may be written.
    Every value is a role: components use the role name, never the number.
-   Light and dark are one declaration each through light-dark(); there is no duplicated block. */
+   Light and dark are one declaration each through light-dark(); there is no duplicated block.
+   Values come from the linear-style standard (measured on linear.app, 2026-11-28); Vigil keeps its own blue accent. */
 
 :root {
   color-scheme: light dark;
 
-  /* Ground and surfaces: warm paper in light, warm charcoal in dark (ADR-0035). Depth comes from small steps in
-     lightness, not from borders. Chroma raised on the owner's request (2026-11-26): warm paper, still short of saturated cream. */
-  --paper: light-dark(oklch(97% 0.026 78), oklch(21.5% 0.02 55));
-  --paper-sunk: light-dark(oklch(94% 0.032 74), oklch(18% 0.018 52));
-  --paper-float: light-dark(oklch(98.8% 0.014 82), oklch(26% 0.021 55));
+  /* Ground and surfaces: neutral, almost no hue. Depth comes from small steps in lightness, not from borders. */
+  --paper: light-dark(#ffffff, #08090a);
+  --paper-sunk: light-dark(#f8f8f8, #0f1011);
+  --paper-float: light-dark(#ffffff, #141516);
 
-  /* Ink, in three steps: warm near-black, not cold grey. Hierarchy is made with these, not with containers.
-     Every step is at least 4.5:1 on all three surfaces in both themes (checked 2026-11-26). */
-  --text: light-dark(oklch(26% 0.028 52), oklch(93% 0.022 80));
-  --text-2: light-dark(oklch(43% 0.032 55), oklch(78% 0.026 72));
-  --text-3: light-dark(oklch(51% 0.03 60), oklch(67% 0.026 68));
+  /* Ink, in three steps. Hierarchy is made with these, not with containers.
+     Every step is at least 4.5:1 on all three surfaces in both themes (tokens-contrast.test.ts). */
+  --text: light-dark(#282a30, #f7f8f8);
+  --text-2: light-dark(#3c4149, #d0d6e0);
+  --text-3: light-dark(#6f6e77, #8a8f98);
 
   /* Fills for state: hover, selected, pressed. Mixes of the ink, so they work on any surface. */
-  --fill-hover: color-mix(in oklch, var(--text) 5%, transparent);
-  --fill-selected: color-mix(in oklch, var(--text) 9%, transparent);
-  --fill-pressed: color-mix(in oklch, var(--text) 13%, transparent);
+  --fill-hover: color-mix(in oklch, var(--text) 4%, transparent);
+  --fill-selected: color-mix(in oklch, var(--text) 7%, transparent);
+  --fill-pressed: color-mix(in oklch, var(--text) 10%, transparent);
 
-  /* Lines. Two strengths; most surfaces need neither. */
-  --line-soft: color-mix(in oklch, var(--text) 8%, transparent);
-  --line: color-mix(in oklch, var(--text) 16%, transparent);
+  /* Lines. A hairline between rows, a border around controls and panels; most surfaces need neither. */
+  --line-soft: light-dark(#0000000d, #ffffff0d);
+  --line: light-dark(#e9e8ea, #23252a);
+
+  /* Accent: Vigil's blue. Primary action, selection, focus and links only. */
+  --accent: #1467c2;
+  --accent-hover: light-dark(#1f72cf, #2a78d2);
+  --on-accent: #ffffff;
+  --accent-ink: light-dark(#1467c2, #79b1f9);
+  --accent-fill: color-mix(in oklch, var(--accent) 12%, transparent);
 
   /* Meaning. Agent amber is reserved for agent activity, never decoration. */
-  --agent: light-dark(oklch(52% 0.12 70), oklch(78% 0.14 78));
+  --agent: light-dark(#945a00, #e8ab3e);
   --agent-fill: color-mix(in oklch, var(--agent) 14%, transparent);
-  --good: light-dark(oklch(48% 0.11 150), oklch(74% 0.13 150));
-  --danger: light-dark(oklch(50% 0.17 27), oklch(72% 0.14 25));
+  --good: light-dark(#246e3a, #69c27e);
+  --danger: light-dark(#b02b27, #f07f77);
   --danger-fill: color-mix(in oklch, var(--danger) 12%, transparent);
 
-  /* Primary action: the ink itself. */
-  --on-ink: light-dark(oklch(97% 0.026 78), oklch(21.5% 0.02 55));
-  --focus: light-dark(oklch(55% 0.16 255), oklch(75% 0.12 255));
+  /* Kept for components that put text on an ink fill (the high-emphasis neutral button). */
+  --on-ink: light-dark(#ffffff, #08090a);
+  --focus: light-dark(#2171cc, #79b1f9);
   --select-wash: color-mix(in oklch, var(--focus) 28%, transparent);
 
-  /* Type. A serif for the learner's words and titles, the system sans for the interface (ADR-0035, chosen by the
-     owner 2026-11-26). Both are system faces: no font download, so the first-load budget is unchanged. */
-  --font-prose: "Iowan Old Style", Charter, "Bitstream Charter", "Source Serif 4", "Source Serif Pro", Georgia, Cambria, serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type: Inter for everything (self-hosted in app.css), optical sizes on. The prose name stays so the
+     learner's words keep their own role, but it is the same face. */
+  --font-prose: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-code: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-features: "cv01", "ss03";
 
   /* Type roles: size / line-height / weight / tracking. Each role is a size plus the three below it. */
   --type-meta-size: 12px;
   --type-meta-lh: 16px;
-  --type-ui-size: 14px;
+  --type-ui-size: 13px;
   --type-ui-lh: 20px;
-  --type-body-size: 17px;
-  --type-body-lh: 28px;
-  --type-heading-size: 21px;
-  --type-heading-lh: 28px;
-  --type-title-size: 34px;
-  --type-title-lh: 40px;
-  --type-title-tracking: -0.01em;
+  --type-ui-tracking: -0.01em;
+  --type-body-size: 15px;
+  --type-body-lh: 24px;
+  --type-body-tracking: -0.011em;
+  --type-heading-size: 16px;
+  --type-heading-lh: 24px;
+  --type-title-size: 24px;
+  --type-title-lh: 32px;
+  --type-title-tracking: -0.012em;
   --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-strong: 600;
+  --weight-medium: 510;
+  --weight-strong: 590;
 
   /* Space on a 4px grid. */
   --s-1: 4px;
@@ -73,29 +83,33 @@
   --s-12: 48px;
   --s-16: 64px;
 
-  /* Control sizes follow density. */
-  --control-h: 32px;
-  --control-h-sm: 28px;
-  --row-h: 40px;
+  /* Sizes. Controls match a navigation row; list rows are the measured 44px. */
+  --control-h: 28px;
+  --control-h-sm: 24px;
+  --row-h: 44px;
+  --nav-row-h: 28px;
+  --icon: 14px;
+  --icon-lg: 16px;
 
   /* Shape. */
   --r-control: 6px;
-  --r-surface: 10px;
-  --r-float: 14px;
+  --r-surface: 8px;
+  --r-float: 12px;
   --r-pill: 999px;
 
   /* Elevation: flat by default. Floating layers (menus, popovers) and overlays (dialogs) only. */
-  --elev-float: 0 4px 16px oklch(20% 0.02 70 / 0.1), 0 0 0 1px var(--line-soft);
-  --elev-overlay: 0 16px 48px oklch(20% 0.02 70 / 0.22), 0 0 0 1px var(--line-soft);
-  --shadow-thumb: 0 1px 2px oklch(20% 0.02 70 / 0.3);
-  --scrim: oklch(15% 0.01 70 / 0.4);
+  --elev-float: 0 8px 32px light-dark(#08090a14, #00000059), 0 0 0 1px var(--line);
+  --elev-overlay: 0 7px 32px light-dark(#0000001f, #00000073), 0 0 0 1px var(--line);
+  --shadow-thumb: 0 1px 2px light-dark(#0000002e, #00000066);
+  --scrim: light-dark(#00000033, #000000a6);
 
-  /* Motion. */
-  --dur-fast: 90ms;
+  /* Motion: 100ms for hover and press, 150ms for a highlight fading out, 250ms for panels, menus, dialogs. */
+  --dur-fast: 100ms;
   --dur-base: 150ms;
-  --dur-slow: 240ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --dur-slow: 250ms;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-strong: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955);
 
   /* Layout. */
   --measure: 66ch;
@@ -111,11 +125,20 @@
   color-scheme: dark;
 }
 
+/* High contrast (Settings > Appearance): stronger secondary ink and lines, same layout. */
+:root[data-contrast="high"] {
+  --text: light-dark(#000000, #ffffff);
+  --text-2: light-dark(#1d1f24, #eef0f3);
+  --text-3: light-dark(#3c4149, #c4c9d2);
+  --line-soft: light-dark(#00000026, #ffffff26);
+  --line: light-dark(#a8a7ad, #5a5d64);
+}
+
 /* Compact density: agent tables, settings, long lists. */
 [data-density="compact"] {
-  --control-h: 28px;
-  --control-h-sm: 24px;
-  --row-h: 32px;
+  --control-h: 24px;
+  --control-h-sm: 20px;
+  --row-h: 30px;
 }
 
 @media (pointer: coarse) {
@@ -123,13 +146,14 @@
     --control-h: 40px;
     --control-h-sm: 36px;
     --row-h: 48px;
+    --nav-row-h: 40px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --type-title-size: 28px;
-    --type-title-lh: 34px;
+    --type-title-size: 20px;
+    --type-title-lh: 28px;
     --page-gutter: var(--s-4);
   }
 }

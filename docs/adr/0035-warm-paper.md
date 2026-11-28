@@ -1,7 +1,7 @@
 # ADR-0035: Warm paper and a serif for the learner's words
 
 ## Status
-Accepted (2026-11-26, chosen by the owner). It supersedes decision 4 of ADR-0029 (one system sans; the neutral palette). Every other decision of ADR-0029 stays: Bits UI for behaviour, tokens only, `$lib/ui` as the one component home, the lint rules, amber for agent life only, flat by default.
+Superseded by ADR-0037 (2026-11-28) for its visual decisions. Accepted (2026-11-26, chosen by the owner). It supersedes decision 4 of ADR-0029 (one system sans; the neutral palette). Every other decision of ADR-0029 stays: Bits UI for behaviour, tokens only, `$lib/ui` as the one component home, the lint rules, amber for agent life only, flat by default.
 
 ## Context
 After the ADR-0029 migration the owner found the app "not nice, not warm, not useful, not easy to handle". The tokens had a chroma of 0.01 or less (near grey) and one system sans for everything. Competitor research (2026-11-26: Bear, iA Writer, Things, Craft, Reflect, Capacities) shows that warmth in calm writing apps comes mostly from typography and a paper-like ground, not from decoration. ADR-0029 dropped the old cream palette and serif because that cluster is the common "AI default" look; the fault named there was being the default (saturated cream, Newsreader, display serif everywhere), not warmth itself.

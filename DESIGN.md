@@ -1,46 +1,49 @@
 ---
 name: Vigil
-description: A warm, quiet paper-like notes app where the writing is the interface and agents stay in the margin.
+description: A calm, dense, keyboard-first notes app in the Linear style, where the writing is the interface and agents stay in the margin.
 colors:
-  paper: "oklch(97% 0.026 78)"
-  paper-dark: "oklch(21.5% 0.02 55)"
-  text: "oklch(26% 0.028 52)"
-  text-dark: "oklch(93% 0.022 80)"
-  agent: "oklch(52% 0.12 70)"
-  agent-dark: "oklch(78% 0.14 78)"
-  danger: "oklch(50% 0.17 27)"
-  focus: "oklch(55% 0.16 255)"
+  paper: "#ffffff"
+  paper-dark: "#08090a"
+  paper-sunk: "#f8f8f8"
+  paper-sunk-dark: "#0f1011"
+  text: "#282a30"
+  text-dark: "#f7f8f8"
+  accent: "#1467c2"
+  agent: "#945a00"
+  agent-dark: "#e8ab3e"
+  danger: "#b02b27"
+  focus: "#2171cc"
 typography:
   title:
-    fontFamily: "Iowan Old Style, Charter, Source Serif 4, Georgia, serif"
-    fontSize: "34px"
-    fontWeight: 600
-    lineHeight: "40px"
-    letterSpacing: "-0.01em"
+    fontFamily: "Inter Variable, Inter, -apple-system, Segoe UI, sans-serif"
+    fontSize: "24px"
+    fontWeight: 590
+    lineHeight: "32px"
+    letterSpacing: "-0.012em"
   heading:
-    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "21px"
-    fontWeight: 600
-    lineHeight: "28px"
+    fontFamily: "Inter Variable"
+    fontSize: "16px"
+    fontWeight: 590
+    lineHeight: "24px"
   body:
-    fontFamily: "Iowan Old Style, Charter, Source Serif 4, Georgia, serif"
-    fontSize: "17px"
+    fontFamily: "Inter Variable"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: "28px"
+    lineHeight: "24px"
   ui:
-    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "14px"
-    fontWeight: 500
+    fontFamily: "Inter Variable"
+    fontSize: "13px"
+    fontWeight: 510
     lineHeight: "20px"
   meta:
-    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter Variable"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: "16px"
 rounded:
   control: "6px"
-  surface: "10px"
-  float: "14px"
+  surface: "8px"
+  float: "12px"
   pill: "999px"
 spacing:
   s1: "4px"
@@ -51,20 +54,25 @@ spacing:
   s8: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.accent}"
+    textColor: "#ffffff"
     rounded: "{rounded.control}"
-    height: "32px"
+    height: "28px"
     padding: "0 12px"
   button-quiet:
-    backgroundColor: "color-mix(text 5%, transparent)"
+    backgroundColor: "color-mix(text 4%, transparent)"
+    border: "1px {line}"
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
-    height: "32px"
+    height: "28px"
     padding: "0 12px"
   row:
     rounded: "{rounded.control}"
+    height: "44px"
     padding: "8px 12px"
+  nav-row:
+    height: "28px"
+    padding: "0 8px"
 ---
 
 # Design System: Vigil
@@ -75,47 +83,48 @@ The values above are a summary. `apps/web/src/lib/styles/tokens.css` is the sour
 
 **Creative North Star: "The Margin"**
 
-Vigil is a sheet of paper with a margin. The learner's writing is the whole interface; the agents work in the margin and only reach into the page when they have something to ask. Nothing is boxed to look important. Hierarchy comes from type size, weight and three steps of ink, and from space.
+Vigil is a page with a margin. The learner's writing is the whole interface; the agents work in the margin and only reach into the page when they have something to ask. Nothing is boxed to look important. Hierarchy comes from type size, weight and three steps of ink, and from space.
 
-The mood is calm and warm, closer to a good paper notebook than a dashboard (ADR-0035). Light is warm paper, a little short of saturated cream; dark is warm charcoal. The learner's words and titles are set in a serif, the interface in the system sans, and buttons are ink-coloured. The look stays plain so the learner's own words carry it.
+The look follows the Linear style (ADR-0037, measured on linear.app on 2026-11-28): calm, dense and keyboard-first. Surfaces are neutral greys with almost no hue, near-white in light and near-black in dark. Everything is set in Inter at a 13 px interface size; notes read at 15/24. Vigil's blue is the one accent. The look stays plain so the learner's own words carry it.
 
 **Key Characteristics:**
-- One surface plus whitespace; borders appear only on text fields, the focus ring and the single line between the note list and the page.
+- One surface plus whitespace; hairlines separate the sidebar, the top bar and the note list from the page. Text fields and quiet buttons have a 1 px border.
 - Selection and hover are soft ink-tinted fills, never outlines.
-- One primary action per screen, in ink. Everything else is quiet or in a menu.
+- One primary action per screen, in the accent blue. Everything else is quiet or in a menu.
 - Amber means an agent did or is waiting to do something. It is never decoration.
 - Flat by default. Only menus, popovers and dialogs float.
 
 ## Colors
 
-A restrained warm palette with one meaning-bearing accent.
+Neutral greys, one blue accent, and amber for agents.
 
 ### Primary
-- **Ink** (`--text`): body text, the primary button fill, active states. Three steps: `--text`, `--text-2` (secondary), `--text-3` (hints, times).
+- **Ink** (`--text`): body text and active states. Three steps: `--text`, `--text-2` (secondary), `--text-3` (hints, times).
+- **Accent** (`--accent`, Vigil's blue): the primary button fill, selection, focus. `--accent-ink` for links and accent text.
 
 ### Secondary
 - **Agent amber** (`--agent`): authorship marks ("written by morning-digest"), a pending approval badge, the landed-note wash.
 
 ### Neutral
-- **Paper** (`--paper`, warm paper; warm charcoal in dark), **Sunk** (`--paper-sunk`, the sidebar), **Float** (`--paper-float`, menus and dialogs).
+- **Paper** (`--paper`, white; near-black in dark), **Sunk** (`--paper-sunk`, the sidebar), **Float** (`--paper-float`, menus and dialogs).
 - **Fills** (`--fill-hover`, `--fill-selected`, `--fill-pressed`) and **Lines** (`--line-soft`, `--line`) are mixes of ink, so they work on every surface.
 - **Danger** (`--danger`), **Good** (`--good`), **Focus** (`--focus`, the ring and text selection).
 
 ### Named Rules
 **The Amber Rule.** Amber appears only where an agent acts. If a screen has amber and no agent, remove it.
-**The One Voice Rule.** Light and dark are one declaration each (`light-dark()`); never write a second palette.
+**The One Voice Rule.** Light and dark are one declaration each (`light-dark()`); never write a second palette. High contrast (`data-contrast="high"`, Settings > Appearance) overrides only the ink steps and lines.
 
 ## Typography
 
-**Family:** a system serif for the learner's words and titles (`--font-prose`: Iowan Old Style, Charter, Georgia); the system sans for the interface (`--font-ui`); system mono for code (`--font-code`).
+**Family:** Inter Variable for everything (`--font-prose` and `--font-ui` are the same face), self-hosted from `static/fonts` (OFL), with optical sizes on and the `cv01` and `ss03` features. System mono for code (`--font-code`).
 
-**Character:** warm and bookish for reading and writing, native and quiet for controls. Both faces come from the operating system, so the app adds no font weight.
+**Character:** neutral, compact and exact. Weights 400, 510 and 590; nothing heavier.
 
 ### Hierarchy
-- **Title** (serif, 600, 34/40, tracking -0.01em): the note title, page headings. 28/34 on phones.
-- **Heading** (600, 21/28): section headings, dialog titles.
-- **Body** (serif in notes, 400, 17/28): note text; keep to `--measure` (66ch).
-- **UI** (500, 14/20): buttons, labels, rows.
+- **Title** (590, 24/32, tracking -0.012em): the note title, page headings. 20/28 on phones.
+- **Heading** (590, 16/24): section headings, dialog titles.
+- **Body** (400, 15/24): note text; keep to `--measure` (66ch). Settings offers 14, 15 or 17 px.
+- **UI** (510, 13/20, tracking -0.01em): buttons, labels, rows.
 - **Meta** (400, 12/16): times, counts, hints, footers.
 
 ### Named Rules
@@ -138,20 +147,20 @@ Flat by default; depth is a small step in lightness (`--paper-sunk`, `--paper`, 
 
 ## Shapes
 
-Gentle, small radii: 6 px controls, 10 px surfaces, 14 px floating layers, pill for badges and switches. No other radius.
+Small radii: 6 px controls, 8 px surfaces, 12 px floating layers, pill for badges and switches. No other radius.
 
 ## Components
 
 ### Buttons
-- **Primary:** ink fill, paper text, 6 px radius, 32 px high. One per screen.
-- **Quiet** (default): a 5% ink tint. **Ghost:** no fill until hover. **Danger:** danger-coloured text, tinted on hover.
-- **Icon button:** 32 px square, tooltip required (`label`).
+- **Primary:** accent fill, white text, 6 px radius, 28 px high. One per screen.
+- **Quiet** (default): a 4% ink tint with a 1 px border. **Ghost:** no fill until hover. **Danger:** danger-coloured text, tinted on hover.
+- **Icon button:** 28 px square, tooltip required (`label`).
 
 ### Fields
-- A soft fill with an inset hairline; on focus a 1 px focus-colour edge and a 3 px wash. Label above, hint or error below.
+- A soft fill with a 1 px border; on focus a 1 px focus-colour edge and a 3 px wash. Label above, hint or error below.
 
 ### Rows
-- Two lines at most: title and time, then a snippet. Selected is a soft fill. Pin and other row actions appear on hover or focus.
+- 44 px high, two lines at most: title and time, then a snippet. Selected is a soft fill. Pin and other row actions appear on hover or focus.
 
 ### Menus, dialogs, tooltips
 - Built on Bits UI for focus and keyboard. Menus hold secondary and destructive actions (destructive last, after a separator). Dialog titles are short noun phrases; the primary button is a verb ("Delete note").
@@ -160,7 +169,7 @@ Gentle, small radii: 6 px controls, 10 px surfaces, 14 px floating layers, pill 
 - `ViewSwitch`: two to four links that look like tabs, for views on their own pages (List, Graph, Boards). The current view is a raised paper chip on a sunk track. Use `Tabs` when the views share one page.
 
 ### Navigation
-- Text rows with an 18 px Lucide icon; active is a soft fill. Counts use `Badge`; the approvals count is amber.
+- 28 px text rows with a 16 px Lucide icon, no gaps between rows; active is a soft fill. Counts use `Badge`; the approvals count is amber.
 - Four places by what the learner does (Today, Notes, Study, Ask), then Helpers and Settings at the bottom. A page without its own link lights up the place it belongs to.
 
 ## Do's and Don'ts

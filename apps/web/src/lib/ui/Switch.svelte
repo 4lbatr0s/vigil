@@ -34,14 +34,14 @@
   }
 
   :global(.ui-track[data-state="checked"]) {
-    background: var(--text);
+    background: var(--accent);
   }
 
   :global(.ui-thumb) {
     width: 16px;
     height: 16px;
     border-radius: var(--r-pill);
-    background: var(--paper-float);
+    background: var(--on-accent);
     box-shadow: var(--shadow-thumb);
     transition: transform var(--dur-base) var(--ease-out);
   }

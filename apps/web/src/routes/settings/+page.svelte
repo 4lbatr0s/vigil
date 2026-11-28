@@ -20,7 +20,7 @@
   let notice = $state("");
   let busy = $state(false);
   // Appearance lives in this browser only (it is not a server setting).
-  let look = $state<Appearance>({ theme: "system", size: "medium" });
+  let look = $state<Appearance>({ theme: "system", size: "medium", contrast: "normal" });
   function changeLook(next: Appearance): void {
     look = next;
     saveAppearance(next);
@@ -118,6 +118,14 @@
               <option value="small">Small</option>
               <option value="medium">Medium</option>
               <option value="large">Large</option>
+            </Select>
+          {/snippet}
+        </Field>
+        <Field label="Contrast">
+          {#snippet children({ id })}
+            <Select {id} value={look.contrast} onchange={(e) => changeLook({ ...look, contrast: e.currentTarget.value === "high" ? "high" : "normal" })}>
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
             </Select>
           {/snippet}
         </Field>

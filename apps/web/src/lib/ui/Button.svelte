@@ -3,7 +3,7 @@
   import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 
   /**
-   * The one button. `primary` is the single main action on a screen (ink fill);
+   * The one button. `primary` is the single main action on a screen (accent fill, ADR-0037);
    * `quiet` is the default for everything else; `ghost` has no fill until hover;
    * `danger` is for deleting. Add `icon` for a leading Lucide icon.
    */
@@ -66,6 +66,7 @@
 
   .quiet {
     background: var(--fill-hover);
+    box-shadow: inset 0 0 0 1px var(--line);
   }
   .quiet:hover {
     background: var(--fill-selected);
@@ -82,14 +83,14 @@
   }
 
   .primary {
-    background: var(--text);
-    color: var(--on-ink);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .primary .lead {
     color: inherit;
   }
   .primary:hover {
-    background: color-mix(in oklch, var(--text) 86%, var(--paper));
+    background: var(--accent-hover);
   }
 
   .danger {
