@@ -19,7 +19,7 @@
     border: 0;
     border-radius: var(--r-control);
     background: var(--fill-hover);
-    box-shadow: inset 0 0 0 1px var(--line-soft);
+    box-shadow: inset 0 0 0 1px var(--line);
     font: var(--weight-regular) var(--type-ui-size) / var(--type-ui-lh) var(--font-ui);
     color: var(--text);
     transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);

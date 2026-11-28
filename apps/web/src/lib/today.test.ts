@@ -19,18 +19,21 @@ describe("sinceVisit", () => {
 
 describe("appearance", () => {
   it("keeps valid choices and falls back for anything else", () => {
-    expect(parseAppearance(JSON.stringify({ theme: "dark", size: "large" }))).toEqual({ theme: "dark", size: "large" });
-    expect(parseAppearance(JSON.stringify({ theme: "pink", size: 3 }))).toEqual(DEFAULT_APPEARANCE);
+    expect(parseAppearance(JSON.stringify({ theme: "dark", size: "large", contrast: "high" }))).toEqual({ theme: "dark", size: "large", contrast: "high" });
+    expect(parseAppearance(JSON.stringify({ theme: "dark", size: "large" }))).toEqual({ theme: "dark", size: "large", contrast: "normal" });
+    expect(parseAppearance(JSON.stringify({ theme: "pink", size: 3, contrast: "max" }))).toEqual(DEFAULT_APPEARANCE);
     expect(parseAppearance("not json")).toEqual(DEFAULT_APPEARANCE);
     expect(parseAppearance(null)).toEqual(DEFAULT_APPEARANCE);
   });
-  it("sets and clears the theme attribute and the prose size", () => {
+  it("sets and clears the theme and contrast attributes and the prose size", () => {
     const root = document.createElement("html");
-    applyAppearance({ theme: "light", size: "large" }, root);
+    applyAppearance({ theme: "light", size: "large", contrast: "high" }, root);
     expect(root.getAttribute("data-theme")).toBe("light");
+    expect(root.getAttribute("data-contrast")).toBe("high");
     expect(root.style.getPropertyValue("--text-prose")).toBe("17px");
-    applyAppearance({ theme: "system", size: "medium" }, root);
+    applyAppearance({ theme: "system", size: "medium", contrast: "normal" }, root);
     expect(root.hasAttribute("data-theme")).toBe(false);
+    expect(root.hasAttribute("data-contrast")).toBe(false);
     expect(root.style.getPropertyValue("--text-prose")).toBe("");
   });
 });

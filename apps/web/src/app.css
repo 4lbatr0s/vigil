@@ -57,7 +57,7 @@
   --sidebar-width: 280px;
   --measure: 68ch;
   --rail-width: 56px;
-  --nav-width: 200px;
+  --nav-width: 220px;
 
   /* UI v2 (ADR-0016): hover and raised surfaces are mixes of existing tokens; one shadow, floating layers only. */
   --surface-hover: color-mix(in srgb, var(--surface) 90%, var(--ink));
