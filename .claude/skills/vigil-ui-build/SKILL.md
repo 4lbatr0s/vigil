@@ -11,7 +11,7 @@ Vigil's UI is built from one component library and one token file. Your job is t
 
 1. Read `docs/design/ui-rules.md` (short). Read `PRODUCT.md` for who this is for: a learner who writes notes.
 2. Read `apps/web/src/lib/styles/tokens.css` and `apps/web/src/lib/ui/index.ts`. List what already exists.
-3. If the work is a whole new screen or a visual change, also load the `impeccable` skill (its `shape` command plans the screen). Do not ask it for a new visual world: the world is fixed by ADR-0029.
+3. If the work is a whole new screen or a visual change, also load the `impeccable` skill (its `shape` command plans the screen). Do not ask it for a new visual world: the world is fixed by ADR-0029 and ADR-0037 (Linear style). The measured standard behind ADR-0037 is the `linear-style` skill, if installed; `tokens.css` already carries its values.
 
 ## While you write
 
