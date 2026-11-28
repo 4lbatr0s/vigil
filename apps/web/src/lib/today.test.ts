@@ -28,7 +28,7 @@ describe("appearance", () => {
     const root = document.createElement("html");
     applyAppearance({ theme: "light", size: "large" }, root);
     expect(root.getAttribute("data-theme")).toBe("light");
-    expect(root.style.getPropertyValue("--text-prose")).toBe("19px");
+    expect(root.style.getPropertyValue("--text-prose")).toBe("17px");
     applyAppearance({ theme: "system", size: "medium" }, root);
     expect(root.hasAttribute("data-theme")).toBe(false);
     expect(root.style.getPropertyValue("--text-prose")).toBe("");

@@ -3,8 +3,8 @@ export type TextSize = "small" | "medium" | "large";
 export type Appearance = { theme: Theme; size: TextSize };
 
 export const DEFAULT_APPEARANCE: Appearance = { theme: "system", size: "medium" };
-/** The prose font size per choice, in px (medium is the design's 17). */
-export const PROSE_PX: Record<TextSize, number> = { small: 16, medium: 17, large: 19 };
+/** The prose font size per choice, in px (medium is the design's 15, ADR-0037). */
+export const PROSE_PX: Record<TextSize, number> = { small: 14, medium: 15, large: 17 };
 
 const KEY = "vigil.appearance";
 

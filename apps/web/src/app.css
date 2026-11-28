@@ -1,13 +1,13 @@
-/* Vigil — "Quiet Instrument" (ADR-0005). Tokens copied from docs/design/ui.md.
+/* Vigil legacy tokens (ADR-0005), neutrals aligned with tokens.css (ADR-0037).
    This file is the ONLY place where color values may appear. */
 
 :root {
   /* Palette — dark default */
-  --bg: #161412;
-  --surface: #1f1c1a;
-  --hairline: #302c28;
-  --ink: #f2ede6;
-  --ink-muted: #a89f95;
+  --bg: #08090a;
+  --surface: #0f1011;
+  --hairline: #23252a;
+  --ink: #f7f8f8;
+  --ink-muted: #8a8f98;
   --amber: #e8a33d; /* agent life only: dots, outlines, graph glow */
   --ok: #4ea36a;
   --err: #c75450;
@@ -35,12 +35,12 @@
   --font-chrome: var(--font-ui);
 
   /* Scale */
-  --text-label: 13px;
-  --text-ui: 15px;
-  --text-prose: 17px;
-  --text-h3: 20px;
-  --text-h2: 26px;
-  --text-h1: 34px;
+  --text-label: 12px;
+  --text-ui: 13px;
+  --text-prose: 15px;
+  --text-h3: 16px;
+  --text-h2: 20px;
+  --text-h1: 24px;
 
   /* Spacing — 4/8 grid */
   --space-1: 4px;
@@ -68,11 +68,11 @@
 /* Light follows the system unless the page says data-theme="dark". */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #faf6f0;
-    --surface: #fffdf9;
-    --hairline: #e9e1d6;
-    --ink: #2a2521;
-    --ink-muted: #6b6258;
+    --bg: #ffffff;
+    --surface: #f8f8f8;
+    --hairline: #e9e8ea;
+    --ink: #282a30;
+    --ink-muted: #62616a;
     --amber: #b47612;
     --ok: #2e7d4f;
     --err: #b03a36;
@@ -95,11 +95,11 @@
 
 /* An explicit light choice wins over the system setting. */
 :root[data-theme="light"] {
-  --bg: #faf6f0;
-  --surface: #fffdf9;
-  --hairline: #e9e1d6;
-  --ink: #2a2521;
-  --ink-muted: #6b6258;
+  --bg: #ffffff;
+  --surface: #f8f8f8;
+  --hairline: #e9e8ea;
+  --ink: #282a30;
+  --ink-muted: #62616a;
   --amber: #b47612;
   --ok: #2e7d4f;
   --err: #b03a36;
@@ -117,6 +117,15 @@
   --code-fn: #1f6f7a;
   --code-type: #7a7020;
   --shadow-pop: 0 8px 28px rgb(60 40 20 / 0.14), 0 1px 3px rgb(60 40 20 / 0.1);
+}
+
+/* Inter, self-hosted (SIL OFL 1.1, static/fonts/Inter-OFL.txt). One variable file with the weight and optical-size axes. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
 }
 
 *,
@@ -143,11 +152,14 @@ body {
   font-family: var(--font-chrome);
   font-size: var(--text-ui);
   line-height: 1.5;
+  letter-spacing: var(--type-ui-tracking);
+  font-feature-settings: var(--font-features);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -217,7 +229,7 @@ pre {
   input,
   select,
   textarea {
-    transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, opacity 140ms ease-out;
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
   }
 }
 
