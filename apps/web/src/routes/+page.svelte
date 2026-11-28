@@ -342,11 +342,11 @@
     margin-top: 2px;
     border-radius: var(--r-pill);
     box-shadow: inset 0 0 0 1.5px var(--line);
-    color: var(--on-ink);
+    color: var(--on-accent);
   }
 
   .done .tick {
-    background: var(--text);
+    background: var(--accent);
     box-shadow: none;
   }
 

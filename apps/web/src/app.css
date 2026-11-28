@@ -140,7 +140,7 @@ body {
 }
 
 html {
-  accent-color: var(--ink);
+  accent-color: var(--accent);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
