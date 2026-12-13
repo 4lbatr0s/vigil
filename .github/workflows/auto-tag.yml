@@ -1,0 +1,70 @@
+# Tags every change that lands on main with the next version. Shire Ops deploys new vX.Y.Z tags.
+# The version comes from Conventional Commits since the last tag: a breaking change (`type!:` or a
+# "BREAKING CHANGE" footer) raises major, `feat` raises minor, anything else raises patch.
+# Changes that touch only docs, *.md or .github/ get no tag. Tags made with GITHUB_TOKEN do not start
+# workflows, so this never triggers itself.
+name: auto-tag
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out the next version
+        id: next
+        shell: bash
+        run: |
+          set -euo pipefail
+          last=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          if [ -z "$last" ]; then
+            echo "No vX.Y.Z tag yet; start at v0.1.0 by hand." ; echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$(git rev-list -n1 "$last")" = "$(git rev-parse HEAD)" ]; then
+            echo "HEAD is already $last." ; echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          code=$(git diff --name-only "$last" HEAD | grep -Ev '^(docs/|\.github/)|\.md$' || true)
+          if [ -z "$code" ]; then
+            echo "Only docs or .github changed since $last; no tag." ; echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          subjects=$(git log --no-merges --format='%s' "$last"..HEAD)
+          bodies=$(git log --no-merges --format='%b' "$last"..HEAD)
+          IFS=. read -r major minor patch <<< "${last#v}"
+          if grep -Eq '^[a-z]+(\([^)]*\))?!:' <<< "$subjects" || grep -q 'BREAKING CHANGE' <<< "$bodies"; then
+            major=$((major+1)); minor=0; patch=0
+          elif grep -Eq '^feat(\([^)]*\))?:' <<< "$subjects"; then
+            minor=$((minor+1)); patch=0
+          else
+            patch=$((patch+1))
+          fi
+          next="v$major.$minor.$patch"
+          if git rev-parse -q --verify "refs/tags/$next" >/dev/null; then
+            echo "$next already exists; not overwriting." ; echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "Next version: $next (after $last)"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+          echo "last=$last" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push the tag
+        if: steps.next.outputs.tag != ''
+        env:
+          TAG: ${{ steps.next.outputs.tag }}
+          LAST: ${{ steps.next.outputs.last }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG" -m "$(git log --no-merges --format='- %s' "$LAST"..HEAD)"
+          git push origin "refs/tags/$TAG"
