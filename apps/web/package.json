@@ -39,7 +39,7 @@
     "@xyflow/svelte": "1.7.0",
     "bits-ui": "2.21.0",
     "codemirror": "^6",
-    "dompurify": "^3",
+    "dompurify": "^3.5.1",
     "graphology": "0.26.0",
     "graphology-layout-forceatlas2": "0.10.1",
     "highlight.js": "11.11.1",
