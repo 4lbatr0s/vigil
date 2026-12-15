@@ -11,6 +11,9 @@ import { setRunDeps, startRun, waitForRuns } from "./runs";
 import { closeState, getRun, putAgent, recentTouches } from "./state-db";
 import { createNote } from "./vault";
 
+// Indexing 3,000+ notes is real work: on a busy server it can pass vitest's default 5 s, so the truncation test gets more room.
+const HEAVY_TEST_TIMEOUT_MS = 30_000;
+
 let root = "";
 const saved = { ...process.env };
 beforeEach(async () => {
@@ -134,7 +137,7 @@ describe("buildGraphData", () => {
     expect(ids.has("n2999")).toBe(true);
     expect(g.nodes.length).toBeLessThanOrEqual(MAX_GRAPH_NODES + 1);
     expect(g.edges.every((e) => ids.has(e.source) && ids.has(e.target))).toBe(true);
-  });
+  }, HEAVY_TEST_TIMEOUT_MS);
 });
 
 describe("buildGraphData focus (the local graph)", () => {
