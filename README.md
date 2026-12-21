@@ -33,7 +33,8 @@ For development (Node 24, pnpm 11):
 pnpm install
 pnpm --filter @vigil/server dev   # API on http://127.0.0.1:3001
 pnpm --filter @vigil/web dev      # UI on http://localhost:5173, proxies /api
-pnpm typecheck && pnpm test       # the gate
+pnpm typecheck && pnpm test       # quick loop while working
+make check                        # the gate: every check, as the Shire Ops pipeline runs it
 ```
 
 ## Connect a model
