@@ -68,7 +68,7 @@ pnpm --filter @vigil/web dev           # UI on http://localhost:5173, proxies /a
 pnpm typecheck && pnpm test            # the per-task gate
 ```
 
-- `make check` runs `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test`, `pnpm check:bundle` (web build and first-load budget) and the server bundle smoke test (`pnpm --filter @vigil/server build`, then `node scripts/smoke-dist.mjs`, which starts the built server on 127.0.0.1 against a temp data directory). Needs Node 24 and pnpm 11.15.0; no keys and no network beyond 127.0.0.1. Run it before calling a branch ready.
+- `make check` runs `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test`, `pnpm check:bundle` (web build and first-load budget) and the server bundle smoke test (`pnpm --filter @vigil/server build`, then `node scripts/smoke-dist.mjs`, which starts the built server on 127.0.0.1 against a temp data directory). Needs Node 24 and pnpm 11.15.0, and no keys. The install step needs the package registry; the typecheck, tests, build and smoke test need no outside network, only loopback (127.0.0.1). Run it before calling a branch ready.
 
 Model settings for manual runs (environment only): `VIGIL_LLM_PROVIDER=ollama|openai`, `VIGIL_LLM_MODEL`, and for `openai` also `VIGIL_LLM_BASE_URL`, `VIGIL_LLM_API_KEY`. Full variable list: `docs/spec/implementation-plan.md`, section 2.2.
 
@@ -92,14 +92,29 @@ Branches: use the issue's Linear branch name and put the issue key in the PR tit
 Open work is split in two: `docs/todo-agent.md` (what you can do alone: take the first unchecked item) and `docs/todo-owner.md` (what needs the owner; do not do these). When a Linear issue exists for the work, it comes first.
 
 ## No-touch paths (Hosta factory; proposed, waiting for the owner's confirmation)
-Agents never edit these. A task that needs one goes back to the owner.
-- `.env` and `.env.*` (except `.env.example`): secrets stay local.
-- Deploy and release files: `Dockerfile`, `.dockerignore`, `docker-compose.example.yml`, `LICENSE` (AGPL-3.0).
-- The check gate: `Makefile`, `scripts/check-bundle-size.mjs`, `scripts/build-server.mjs`, `scripts/smoke-dist.mjs`, and the `allowBuilds` and `auditConfig` blocks of `pnpm-workspace.yaml` (accepted audit findings).
-- Who may reach the API (ADR-0007, ADR-0036): `apps/server/src/access.ts`, `auth.ts`, `session.ts`, `cf-access.ts`, `mcp-clients.ts`.
-- Stored model keys: `apps/server/src/secrets.ts`.
-- What the app's own agents may do: `apps/server/src/permissions.ts`, `safe-fetch.ts` (the web_fetch network guard), `taint.ts` (no data out after a page fetch), `untrusted.ts`.
-- Deleting or overwriting the owner's data (files too big to freeze whole are named by function):
-  `apps/server/src/vault.ts` (`deleteNote`, `moveNote`, `writeAtomic`); `attachments.ts` (`unusedAttachments`, `tidyAttachments`: removes unused images);
-  the undo path in `runs.ts` (`undoRun`, `undoLocked`); in `state-db.ts` the `MIGRATIONS` array (append-only) and `expireSnapshots`, `pruneEvents`, `dropSnapshot`
-  (snapshot deletes); `housekeeping.ts` (prunes run logs and undo snapshots); `lock.ts` (`withNoteLock`, the single note-write lock).
+Agents never edit these. A task that needs one goes back to the owner. Files too big to freeze whole are named by function.
+
+**Secrets and deploy.** `.env` and `.env.*` (except `.env.example`): secrets stay local. `Dockerfile`, `.dockerignore`, `docker-compose.example.yml`, `LICENSE` (AGPL-3.0).
+
+**Agent rules.** `AGENTS.md`, `CLAUDE.md`.
+
+**The check gate** (what `make check` runs and how):
+- `Makefile`; `scripts/check-bundle-size.mjs`, `scripts/build-server.mjs`, `scripts/smoke-dist.mjs`.
+- Every `package.json` script that `make check` calls: `test`, `typecheck`, `check:bundle` in the root `package.json`; `test`, `typecheck`, `build` in `apps/server` and `apps/web`; `test`, `typecheck` in `packages/shared`.
+- `pnpm-lock.yaml` and the whole `pnpm-workspace.yaml` (workspace list, `allowBuilds`, `auditConfig` with the accepted audit findings).
+- Test configs and setup: `apps/*/vitest.config.ts`, every `tsconfig*.json`, `apps/server/src/test-setup.ts`.
+- Tests: existing test files may not be edited or deleted; new test files may be added.
+
+**Who may reach the API** (ADR-0007, ADR-0036): `apps/server/src/access.ts`, `auth.ts`, `session.ts`, `cf-access.ts`, `mcp-clients.ts`; the access-check wiring in `createHandler` in `apps/server/src/http.ts`.
+
+**Secrets in the app.** `apps/server/src/secrets.ts` (stored model keys); `redact` in `apps/server/src/llm.ts` (keeps keys out of logs and errors).
+
+**What the app's own agents may do.** `apps/server/src/permissions.ts`, `safe-fetch.ts` (the web_fetch network guard), `taint.ts` (no data out after a page fetch), `untrusted.ts`.
+
+**Deleting or overwriting the owner's data** (all in `apps/server/src/`):
+- `vault.ts`: `validateId` (path guard for note ids), `deleteNote`, `moveNote`, `writeAtomic`, `restoreNoteFile`, `replaceBody`.
+- `canvas.ts`: `removeCanvas` and its `writeAtomic`. `rename.ts`: `renameNote`.
+- `attachments.ts`: `unusedAttachments`, `tidyAttachments` (removes unused images).
+- `runs.ts`: the undo path (`undoRun`, `undoLocked`).
+- `state-db.ts`: the `MIGRATIONS` array (append-only); `recordSnapshot`, `expireSnapshots`, `pruneEvents`, `dropSnapshot` (undo snapshots); `deleteChatThread`; the agent state deletes in `deleteAgentState` and `keepOldState` (`agent_state`, `agent_state_history`).
+- `housekeeping.ts` (prunes run logs and undo snapshots); `lock.ts` (`withNoteLock`, the single note-write lock).

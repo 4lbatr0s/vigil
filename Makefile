@@ -12,8 +12,11 @@ export VITEST_MAX_FORKS ?= 3
 export VITEST_MAX_THREADS ?= 3
 
 .PHONY: check install typecheck test bundle smoke audit
+# One step at a time, in this order, also under `make -j`; every step runs on the installed tree.
+.NOTPARALLEL:
 
 check: install typecheck test bundle smoke
+typecheck test bundle smoke: install
 
 install:
 	pnpm install --frozen-lockfile

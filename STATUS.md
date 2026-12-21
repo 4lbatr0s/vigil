@@ -26,7 +26,7 @@ Detailed task status lives in `docs/spec/progress.md`, `docs/todo-agent.md` and 
 - `ssh shire 'sudo -n /usr/local/sbin/shire-deploy vigil <tag>'` (deploy on the server; first deploy: `docs/todo-owner.md`)
 
 ## Test audit (D21, 2026-12-21, main at 98d708a)
-Run in a throwaway sandbox (Node 24.24, pnpm 11.15.0, frozen lockfile, no secrets, no network except 127.0.0.1), with the same commands as the pipeline recipe and 2 vitest workers.
+Run in a throwaway sandbox (Node 24.24, pnpm 11.15.0, frozen lockfile, no secrets; the install had registry access, the checks ran with no network except 127.0.0.1), with the same commands as the pipeline recipe and 2 vitest workers.
 - `make check`: green, about 104 s (install already done). Typecheck clean (tsc in server and shared, svelte-check 0 errors, 0 warnings). There is no separate linter. Web build first load 113.4 KB gzip of the 180 KB budget. The bundled server answered `/api/health` in the smoke test.
 - Vitest, 3 runs (about 65 to 105 s each):
   - `packages/shared`: 46 tests in 4 files, green 3 of 3
