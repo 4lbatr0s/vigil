@@ -99,4 +99,7 @@ Agents never edit these. A task that needs one goes back to the owner.
 - Who may reach the API (ADR-0007, ADR-0036): `apps/server/src/access.ts`, `auth.ts`, `session.ts`, `cf-access.ts`, `mcp-clients.ts`.
 - Stored model keys: `apps/server/src/secrets.ts`.
 - What the app's own agents may do: `apps/server/src/permissions.ts`, `safe-fetch.ts` (the web_fetch network guard), `taint.ts` (no data out after a page fetch), `untrusted.ts`.
-- Deleting the owner's data: `apps/server/src/lock.ts` (lock-and-snapshot for every note change) and `housekeeping.ts` (prunes run logs and undo snapshots).
+- Deleting or overwriting the owner's data (files too big to freeze whole are named by function):
+  `apps/server/src/vault.ts` (`deleteNote`, `moveNote`, `writeAtomic`); `attachments.ts` (`unusedAttachments`, `tidyAttachments`: removes unused images);
+  the undo path in `runs.ts` (`undoRun`, `undoLocked`); in `state-db.ts` the `MIGRATIONS` array (append-only) and `expireSnapshots`, `pruneEvents`, `dropSnapshot`
+  (snapshot deletes); `housekeeping.ts` (prunes run logs and undo snapshots); `lock.ts` (`withNoteLock`, the single note-write lock).
