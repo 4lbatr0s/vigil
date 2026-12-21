@@ -10,7 +10,7 @@ Detailed task status lives in `docs/spec/progress.md`, `docs/todo-agent.md` and 
 
 ## Next
 - Agent items that wait on the owner's eval run or keys: 26 DeepSeek tool-loop check, 30 grow the evals, 31 verifier for strict writes, 51 Anthropic context editing measured.
-- Fix the flaky `vault.test.ts` ordering test (see the test audit).
+- Owner step: fix the flaky `vault.test.ts` ordering test (see the test audit). Agents may not do it: it edits an existing test file, which the no-touch rules freeze.
 
 ## Blocked
 - Owner steps (`docs/todo-owner.md`): deploy on Shire Ops and give the server a model (Ollama on the host is not reachable from the container, or a hosted connection), real-phone, Anki and MCP client checks, running the evals.

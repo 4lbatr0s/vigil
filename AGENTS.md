@@ -31,10 +31,11 @@ A self-hosted, single-user notes app where AI agents keep vigil: they read notes
 
 - Take exactly one task from `docs/spec/progress.md` at a time, in order. Do not skip ahead, do not merge tasks, do not invent tasks.
 - Follow the task text literally: files, behavior, tests by name. The plan was written so that you do not have to make design decisions. If it does not cover a case, append a question to `docs/spec/open-questions.md`, choose the safest option, say so in the commit message, and move on to an unrelated task.
+- While working, use the quick loop `pnpm typecheck && pnpm test`.
 - A task is done when its tests exist, fail without the change and pass with it, and the gate is green:
 
   ```
-  pnpm typecheck && pnpm test
+  make check
   ```
 
 - One task, one commit. Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), body says what and why. Tick the task in `docs/spec/progress.md` in the same commit.
@@ -65,10 +66,10 @@ make audit                             # pnpm audit --prod --audit-level=high (a
 pnpm install
 pnpm --filter @vigil/server dev        # API on http://127.0.0.1:3001
 pnpm --filter @vigil/web dev           # UI on http://localhost:5173, proxies /api
-pnpm typecheck && pnpm test            # the per-task gate
+pnpm typecheck && pnpm test            # the quick per-task loop (the gate is make check)
 ```
 
-- `make check` runs `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test`, `pnpm check:bundle` (web build and first-load budget) and the server bundle smoke test (`pnpm --filter @vigil/server build`, then `node scripts/smoke-dist.mjs`, which starts the built server on 127.0.0.1 against a temp data directory). Needs Node 24 and pnpm 11.15.0, and no keys. The install step needs the package registry; the typecheck, tests, build and smoke test need no outside network, only loopback (127.0.0.1). Run it before calling a branch ready.
+- `make check` runs `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test`, `pnpm check:bundle` (web build and first-load budget) and the server bundle smoke test (`pnpm --filter @vigil/server build`, then `node scripts/smoke-dist.mjs`, which starts the built server on 127.0.0.1 against a temp data directory). Needs Node 24 and pnpm 11.15.0, and no keys. The install step needs the package registry; the typecheck, tests, build and smoke test need no outside network, only loopback (127.0.0.1). It is the gate: run it before calling a task or a branch done.
 
 Model settings for manual runs (environment only): `VIGIL_LLM_PROVIDER=ollama|openai`, `VIGIL_LLM_MODEL`, and for `openai` also `VIGIL_LLM_BASE_URL`, `VIGIL_LLM_API_KEY`. Full variable list: `docs/spec/implementation-plan.md`, section 2.2.
 
