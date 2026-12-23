@@ -16,7 +16,7 @@ Detailed task status lives in `docs/spec/progress.md`, `docs/todo-agent.md` and 
 - Owner steps (`docs/todo-owner.md`): deploy on Shire Ops and give the server a model (Ollama on the host is not reachable from the container, or a hosted connection), real-phone, Anki and MCP client checks, running the evals.
 
 ## Decisions
-- 2026-12-13: work is tracked in Linear; per-issue detail lives in the issue's Handoff notes.
+- 2026-12-13: work is tracked in Linear. Since 2026-12-23 the detail of a job lives in its job folder in the `workspace` repo; Linear holds the state and a link.
 - Decisions with reasons are ADRs in `docs/adr/`; the accepted audit finding is in `pnpm-workspace.yaml` (`auditConfig`).
 
 ## How to run

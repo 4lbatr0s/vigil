@@ -73,18 +73,8 @@ pnpm typecheck && pnpm test            # the quick per-task loop (the gate is ma
 
 Model settings for manual runs (environment only): `VIGIL_LLM_PROVIDER=ollama|openai`, `VIGIL_LLM_MODEL`, and for `openai` also `VIGIL_LLM_BASE_URL`, `VIGIL_LLM_API_KEY`. Full variable list: `docs/spec/implementation-plan.md`, section 2.2.
 
-## Linear and handoff
-
-Session start: read STATUS.md, then the Linear issue you work on, including its Handoff notes and comments.
-
-Session end, always, even if unfinished:
-1. Update the issue's Handoff notes (where it stopped, next step, gotchas).
-2. Move the issue to the right state.
-3. Comment on the issue with what changed and the branch or PR.
-4. Update STATUS.md and commit it with the work.
-5. New problems become new Triage issues labeled `ai-factory`.
-
-Branches: use the issue's Linear branch name and put the issue key in the PR title.
+## Sessions
+The rules for branches, PRs, Linear and session close are in Serhat's `workspace` repo (`~/workspace` on his Mac, `4lbatr0s/workspace` on GitHub). They are not repeated here. A Hosta factory job cannot read that repo: it follows the instructions of its own step.
 
 ## Where things stand
 
@@ -92,7 +82,7 @@ Branches: use the issue's Linear branch name and put the issue key in the PR tit
 
 Open work is split in two: `docs/todo-agent.md` (what you can do alone: take the first unchecked item) and `docs/todo-owner.md` (what needs the owner; do not do these). When a Linear issue exists for the work, it comes first.
 
-## No-touch paths (Hosta factory; proposed, waiting for the owner's confirmation)
+## No-touch paths (Hosta factory; confirmed by the owner on 2026-12-21)
 Agents never edit these. A task that needs one goes back to the owner. Files too big to freeze whole are named by function.
 
 **Secrets and deploy.** `.env` and `.env.*` (except `.env.example`): secrets stay local. `Dockerfile`, `.dockerignore`, `docker-compose.example.yml`, `LICENSE` (AGPL-3.0).
